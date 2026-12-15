@@ -1,3 +1,11 @@
+/*---------------------------------------------------------*\
+| Curve.cpp                                                 |
+|                                                           |
+|   Curve maths, ported from Vixen 3                        |
+|   VixenModules.App.Curves (Copyright Vixen Team,          |
+|   BSD-style licence; see THIRD_PARTY_NOTICES.md).         |
+\*---------------------------------------------------------*/
+
 #include "Curve.h"
 #include <algorithm>
 #include <cmath>

@@ -1,3 +1,12 @@
+/*---------------------------------------------------------*\
+| ColorGradient.cpp                                         |
+|                                                           |
+|   Colour gradient maths, ported from Vixen 3              |
+|   VixenModules.App.ColorGradients (Copyright Vixen        |
+|   Team, BSD-style licence; see                            |
+|   THIRD_PARTY_NOTICES.md).                                |
+\*---------------------------------------------------------*/
+
 #include "ColorGradient.h"
 #include <algorithm>
 #include <cmath>

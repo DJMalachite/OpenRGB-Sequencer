@@ -1,3 +1,11 @@
+/*---------------------------------------------------------*\
+| Sequence.cpp                                              |
+|                                                           |
+|   Sequence model and JSON load/save. The layer mixing     |
+|   filters are ported from Vixen 3 (Copyright Vixen        |
+|   Team, BSD-style licence; see THIRD_PARTY_NOTICES.md).   |
+\*---------------------------------------------------------*/
+
 #include "Sequence.h"
 #include <algorithm>
 #include <chrono>

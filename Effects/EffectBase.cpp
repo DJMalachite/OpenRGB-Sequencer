@@ -1,3 +1,11 @@
+/*---------------------------------------------------------*\
+| EffectBase.cpp                                            |
+|                                                           |
+|   Effect framework and pixel-effect helpers.              |
+|   Ported from Vixen 3 (Copyright Vixen Team, BSD-style    |
+|   licence; see THIRD_PARTY_NOTICES.md).                   |
+\*---------------------------------------------------------*/
+
 #include "EffectBase.h"
 #include <algorithm>
 #include <climits>

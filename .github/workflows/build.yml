@@ -85,10 +85,14 @@ jobs:
           path: |
             release/OpenRGBSequencerPlugin.dll
             release/OpenRGBSequencerPlugin.dll.sha256
+            LICENSE
+            THIRD_PARTY_NOTICES.md
 
+      # The GPL, Vixen's BSD-style licence and the MIT licence of nlohmann/json
+      # all need their notices to travel with the binary.
       - name: Attach to release
         if: github.event_name == 'release'
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" release/OpenRGBSequencerPlugin.dll release/OpenRGBSequencerPlugin.dll.sha256 --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" release/OpenRGBSequencerPlugin.dll release/OpenRGBSequencerPlugin.dll.sha256 LICENSE THIRD_PARTY_NOTICES.md --clobber

@@ -172,7 +172,7 @@ build.bat [clean]
 
 The output is `release\OpenRGBSequencerPlugin.dll`. To install it, close OpenRGB and run `install.ps1`, which copies it to `%APPDATA%\OpenRGB\plugins\`.
 
-GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds the plugin and runs the fxtest render and hook tests on every push and pull request. Each run keeps the DLL as a downloadable artifact, and publishing a release attaches the DLL and its SHA-256 checksum to it.
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds the plugin and runs the fxtest render and hook tests on every push and pull request. Each run keeps the DLL as a downloadable artifact, and publishing a release attaches the DLL, its SHA-256 checksum, `LICENSE` and `THIRD_PARTY_NOTICES.md` to it.
 
 <details>
 <summary><b>Testing</b></summary>
@@ -253,12 +253,20 @@ That means it may contain mistakes a careful human author would have caught. If 
 
 ## Licence
 
-OpenRGB Sequencer is free software, released under the **GNU General Public License, version 2 or later** (GPL-2.0-or-later), the same licence as OpenRGB.
+OpenRGB Sequencer is free software, released under the **GNU General Public License, version 2 or later** (GPL-2.0-or-later), the same licence as OpenRGB:
+
+> This program is free software; you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation; either version 2 of the License, or (at your option) any later version.
+>
+> This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+The full text of version 2 is in [`LICENSE`](LICENSE).
 
 - It builds against the OpenRGB plugin headers (GPL-2.0-or-later), bundled in `sdk/`.
+- It includes [nlohmann/json](https://github.com/nlohmann/json) (MIT), which comes with those headers.
 - It uses Qt 6 (LGPL-3.0) through the copy that ships with OpenRGB.
-- The effect code is derived from [Vixen 3](https://github.com/VixenLights/Vixen) (BSD-style licence).
+- Most effects, and the Shapes and Picture effects' built-in shapes and tiles, come from [Vixen 3](https://github.com/VixenLights/Vixen) (BSD-style licence).
+- The README artwork embeds Fredoka, Saira, Saira Condensed and JetBrains Mono (SIL Open Font License 1.1).
 
-See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full notices.
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for the full notices. Release downloads include `LICENSE` and `THIRD_PARTY_NOTICES.md` next to the DLL.
 
 <p align="center"><sub>Styled with the DJMalachite design system.</sub></p>
