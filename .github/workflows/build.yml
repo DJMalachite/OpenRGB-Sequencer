@@ -1,0 +1,94 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (Windows x64)
+    runs-on: windows-2022
+    permissions:
+      contents: write   # only used to attach the DLL to a published release
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt 6.8.3 (msvc2022_64)
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.3'
+          host: windows
+          target: desktop
+          arch: win64_msvc2022_64
+          cache: true
+
+      - name: Set up MSVC (x64)
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build plugin
+        shell: cmd
+        run: |
+          qmake OpenRGBSequencerPlugin.pro CONFIG-=debug_and_release CONFIG+=release
+          if errorlevel 1 exit /b 1
+          nmake /nologo
+          if errorlevel 1 exit /b 1
+          if not exist release\OpenRGBSequencerPlugin.dll exit /b 1
+
+      - name: Build fxtest
+        shell: cmd
+        working-directory: tools/fxtest
+        run: |
+          qmake fxtest.pro CONFIG+=release
+          if errorlevel 1 exit /b 1
+          nmake /nologo
+          if errorlevel 1 exit /b 1
+
+      # Baseline: 0 crashes and exactly 5 effects dark everywhere (they need marks,
+      # pictures, video, text or a launcher). More dark effects is a regression.
+      - name: Render test
+        shell: pwsh
+        run: |
+          $out = & .\tools\fxtest\release\fxtest.exe 2>&1 | Out-String
+          $code = $LASTEXITCODE
+          Write-Output $out
+          if ($code -ne 0) { throw "Render test failed (exit $code)" }
+          if ($out -notmatch '(\d+) effects dark everywhere') { throw 'Render test summary missing' }
+          if ([int]$Matches[1] -gt 5) { throw "$($Matches[1]) effects dark everywhere; the baseline is 5" }
+
+      - name: Property hook test
+        shell: pwsh
+        run: |
+          & .\tools\fxtest\release\fxtest.exe --hooks
+          if ($LASTEXITCODE -ne 0) { throw "Hook test failed (exit $LASTEXITCODE)" }
+
+      - name: Checksum
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash release\OpenRGBSequencerPlugin.dll -Algorithm SHA256).Hash.ToLower()
+          "$hash  OpenRGBSequencerPlugin.dll" | Out-File -Encoding ascii release\OpenRGBSequencerPlugin.dll.sha256
+          Write-Output "SHA-256: $hash"
+
+      - name: Upload build
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenRGBSequencerPlugin-${{ github.sha }}
+          path: |
+            release/OpenRGBSequencerPlugin.dll
+            release/OpenRGBSequencerPlugin.dll.sha256
+
+      - name: Attach to release
+        if: github.event_name == 'release'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" release/OpenRGBSequencerPlugin.dll release/OpenRGBSequencerPlugin.dll.sha256 --clobber

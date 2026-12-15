@@ -3,6 +3,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/DJMalachite/OpenRGB-Sequencer/actions/workflows/build.yml"><img src="https://img.shields.io/github/actions/workflow/status/DJMalachite/OpenRGB-Sequencer/build.yml?branch=main&style=flat-square&labelColor=16002d&label=build" alt="Build status"></a>
   <img src="https://img.shields.io/badge/OpenRGB-1.0-7021f8?style=flat-square&labelColor=16002d" alt="OpenRGB 1.0">
   <img src="https://img.shields.io/badge/plugin_API-v5-4982f3?style=flat-square&labelColor=16002d" alt="Plugin API v5">
   <img src="https://img.shields.io/badge/Qt-6.8-2ffef8?style=flat-square&labelColor=16002d" alt="Qt 6.8">
@@ -170,6 +171,8 @@ build.bat [clean]
 ```
 
 The output is `release\OpenRGBSequencerPlugin.dll`. To install it, close OpenRGB and run `install.ps1`, which copies it to `%APPDATA%\OpenRGB\plugins\`.
+
+GitHub Actions ([`.github/workflows/build.yml`](.github/workflows/build.yml)) builds the plugin and runs the fxtest render and hook tests on every push and pull request. Each run keeps the DLL as a downloadable artifact, and publishing a release attaches the DLL and its SHA-256 checksum to it.
 
 <details>
 <summary><b>Testing</b></summary>
