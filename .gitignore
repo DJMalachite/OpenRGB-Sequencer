@@ -1,0 +1,25 @@
+# qmake / jom build output (plugin)
+/release/
+/debug/
+/_intermediate_*/
+Makefile
+Makefile.*
+.qmake.stash
+object_script.*
+
+# fxtest build output
+/tools/fxtest/release/
+/tools/fxtest/debug/
+/tools/fxtest/_moc/
+/tools/fxtest/_obj/
+
+# Logs
+*.log
+
+# Visual Studio / Qt Creator
+.vs/
+*.user
+*.pro.user*
+
+# Kept local for now
+/CLAUDE.md

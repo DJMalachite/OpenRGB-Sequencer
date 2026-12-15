@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stage effects shortlist</title>
+<meta name="claude:search" content="A shortlist of stage lighting effects, the phasers, chases, blinders and sweeps that concert lighting programmers use, re-imagined for RGB keyboards, fans, LED strips and single-LED peripherals. Each effect is animated live on a keyboard, fan ring, strip and single LED with its own sliders, and can be picked for building. Neon-on-plum style, like a lighting console's effect library or a pixel-mapping preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=JetBrains+Mono:wght@400;600&family=Saira+Condensed:wght@700;800&family=Saira:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+--void:#0b001e;--night:#16002d;--plum:#1b0034;--raised:#2b004f;--glow:#35005b;--hex:#8d00d0;
+--violet:#7021f8;--magenta:#fe13d1;--cyan:#2ffef8;--blue:#4982f3;--indigo:#4258e5;
+--lilac:#bb7fdb;--ice:#82a6d6;--ink:#fff;--muted:#cdbbf0;--subtle:#a68fd6;--on:#0b001e;
+--line:rgba(187,127,219,.28);
+--glow-cyan:0 0 4px rgba(47,254,248,.9),0 0 16px rgba(47,254,248,.55),0 0 36px rgba(47,254,248,.25);
+--glow-magenta:0 0 4px rgba(254,19,209,.9),0 0 16px rgba(254,19,209,.55),0 0 36px rgba(254,19,209,.25);
+--display:Fredoka,"Baloo 2",system-ui,sans-serif;--label:"Saira Condensed","Arial Narrow",sans-serif;
+--sans:Saira,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:96px}
+a{color:var(--cyan)}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lab{font:800 15px/1 var(--label);letter-spacing:.06em;text-transform:uppercase}
+.mono{font-family:var(--mono);font-size:13px}
+/* hero */
+header{position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 40%,var(--glow),transparent 70%),var(--plum)}
+.lasers{position:absolute;inset:0;pointer-events:none;opacity:.8}
+.lasers i{position:absolute;height:3px;border-radius:9px;transform:rotate(-35deg);transform-origin:left center}
+header .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+@media(max-width:820px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{font:800 22px/1 var(--label);letter-spacing:.02em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 6px rgba(47,254,248,.8),0 0 18px rgba(47,254,248,.45);margin:0 0 12px}
+h1{font:600 clamp(36px,5vw,52px)/1.05 var(--display);margin:0 0 16px}
+header p{color:var(--muted);max-width:62ch;margin:0 0 12px}
+.hero-fx{background:var(--void);border-radius:14px;border:1px solid var(--line);padding:12px;box-shadow:0 12px 32px rgba(11,0,30,.6),0 0 24px rgba(112,33,248,.45)}
+.hero-fx canvas{width:100%;display:block}
+.hero-fx .cap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;color:var(--subtle);font-size:13px}
+/* controls */
+.bar{position:sticky;top:0;z-index:5;background:rgba(11,0,30,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;padding:10px 0}
+.ctl{display:flex;align-items:center;gap:8px;color:var(--muted)}
+select,input[type=range]{accent-color:var(--cyan)}
+select{font:500 16px var(--sans);color:var(--ink);background:var(--raised);border:1px solid var(--line);border-radius:4px;min-height:40px;padding:4px 8px}
+input[type=range]{width:100%;min-height:32px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;border:3px solid transparent;font:700 15px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;background:transparent;color:var(--ink)}
+.btn.pri{background:var(--cyan);color:var(--on)}.btn.pri:hover{box-shadow:var(--glow-cyan)}
+.btn.sec{border-color:var(--magenta)}.btn.sec:hover{box-shadow:var(--glow-magenta)}
+.btn.on{background:var(--magenta);color:var(--on);border-color:var(--magenta);box-shadow:var(--glow-magenta)}
+.btn.ghost{color:var(--muted)}.btn.ghost:hover{background:var(--glow);color:var(--ink)}
+/* cards */
+h2{font:800 clamp(26px,3vw,34px)/1.05 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);text-shadow:0 0 6px rgba(47,254,248,.8),0 0 18px rgba(47,254,248,.45);margin:0 0 8px}
+.lead{color:var(--muted);max-width:70ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.card{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;box-shadow:0 12px 32px rgba(11,0,30,.6);transition:box-shadow .2s,border-color .2s}
+.card.picked{border-color:var(--magenta);box-shadow:0 12px 32px rgba(11,0,30,.6),var(--glow-magenta)}
+.card h3{font:600 24px/1.1 var(--display);margin:0}
+.card .from{color:var(--subtle);font-size:13px;margin-top:-6px}
+.card canvas{width:100%;display:block;background:var(--void);border-radius:8px}
+.card dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.card dt{font:700 14px/1.6 var(--label);letter-spacing:.06em;text-transform:uppercase;color:var(--lilac)}
+.card dd{margin:0;color:var(--muted)}
+.params{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 16px}
+.params label{display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.params label span{display:flex;justify-content:space-between;gap:8px}
+.params b{font:600 13px var(--mono);color:var(--ink)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto}
+.tag{font:700 13px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;padding:6px 10px;border-radius:999px;border:2px solid currentColor;color:var(--subtle)}
+.tag.top{color:var(--cyan)}
+/* plan */
+.plan{background:var(--plum)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.box{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:20px}
+.box h3{font:800 20px/1.1 var(--label);letter-spacing:.06em;text-transform:uppercase;margin:0 0 12px}
+.box ul,.box ol{margin:0;padding-left:20px;color:var(--muted)}.box li{margin-bottom:6px}
+.box li b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;margin:0 0 24px;padding:0;list-style:none}
+.steps li{background:var(--raised);border:1px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.steps li.now{border-color:var(--cyan);box-shadow:var(--glow-cyan)}
+.steps .lab{display:block;color:var(--lilac);margin-bottom:6px}
+.steps p{margin:0;color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:13px;padding:2px 8px;border-radius:999px;background:var(--void);color:var(--subtle);border:1px solid var(--line)}
+.insight{background:var(--void);border:3px solid var(--magenta);border-radius:14px;padding:20px;margin-bottom:24px;box-shadow:var(--glow-magenta)}
+.insight p{margin:0;color:var(--muted)}.insight strong{color:var(--ink)}
+.src li{margin-bottom:4px}
+/* picks */
+.picks{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(11,0,30,.95);border-top:1px solid var(--magenta);box-shadow:0 -6px 24px rgba(254,19,209,.2)}
+.picks .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.picks .txt{flex:1 1 260px;color:var(--muted);font-size:15px}
+.picks .txt b{color:var(--ink)}
+footer{color:var(--subtle);font-size:13px}
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="lasers" id="lasers" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Sequencer R&amp;D</p>
+      <h1>Stage effects, sized for your RGB gear</h1>
+      <p>Thirteen effects that lighting programmers reach for on concert consoles, each re-imagined for a keyboard, a chain of fans, an LED strip and a single-LED logo. None of them duplicates one the Sequencer already has.</p>
+      <p>Play with the sliders, then press <strong>Pick</strong> on the ones you want built. Your list collects at the bottom of the page, ready to copy.</p>
+    </div>
+    <div class="hero-fx">
+      <canvas id="hero" width="640" height="250" aria-label="Phaser effect running on a keyboard, three fans, a strip and a single LED"></canvas>
+      <div class="cap"><span>Phaser, phase spread 360°, wings 2</span><span>Keyboard · fans · strip · single LED</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap">
+    <label class="ctl" for="pal">Colours <select id="pal"></select></label>
+    <label class="ctl" for="bpm">Tempo <input id="bpm" type="range" min="60" max="180" value="128" style="width:140px"> <b class="mono" id="bpmv">128 BPM</b></label>
+    <button class="btn ghost" id="play" type="button">Pause</button>
+  </div>
+</div>
+
+<main>
+<section class="band" id="shortlist">
+  <div class="wrap">
+    <h2>The shortlist</h2>
+    <p class="lead">Each preview runs the same maths the C++ version would. Sliders marked with the tempo follow the BPM above, the way the Sequencer's beat grid would drive them. Effects tagged <span class="tag top">Top pick</span> are the ones I'd build first.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band plan" id="plan">
+  <div class="wrap">
+    <h2>Research plan</h2>
+    <p class="lead">How the shortlist was made, and what happens after you pick.</p>
+    <ol class="steps">
+      <li><span class="lab">Catalogue</span><p>List the effect engines in the main stage consoles and pixel mappers: grandMA3, ETC Eos, Avolites Titan, ChamSys MagicQ, MADRIX and QLC+.</p></li>
+      <li><span class="lab">Translate</span><p>Turn each stage look into a per-LED rule that reads on a 22 × 6 keyboard, a 16-LED fan ring, a 60-LED strip and one LED.</p></li>
+      <li><span class="lab">Filter</span><p>Drop anything the Sequencer already does (its 47 Vixen-derived effects) and anything that needs moving heads or haze to make sense.</p></li>
+      <li class="now"><span class="lab">Preview</span><p>Animate the survivors here so you can judge them by eye. You are at this step.</p></li>
+      <li><span class="lab">Build</span><p>Port your picks to the Sequencer as effects, with presets, then compile and test headless before you try them in OpenRGB.</p></li>
+    </ol>
+
+    <div class="insight">
+      <p><strong>The biggest finding isn't a single effect.</strong> Every console separates <em>what</em> an effect does from <em>how it is spread over the fixtures</em>: grandMA3 uses phase spread plus MAtricks groups, blocks and wings; Eos calls it grouping; Titan and MagicQ have the same ideas. The Phaser card shows those controls. Added as shared options on the Sequencer's existing Chase, Pulse and Wave effects, they would multiply what you can do without new effect types. Pick "Phaser" to get both.</p>
+    </div>
+
+    <div class="cols">
+      <div class="box">
+        <h3>Questions</h3>
+        <ul>
+          <li><b>What do programmers actually busk with?</b> Chases, phasers, ballyhoos, blinder hits, colour bumps and builds into drops.</li>
+          <li><b>Which survive at low resolution?</b> Bold motion, hard steps and big gradients do; fine texture and narrow beams don't.</li>
+          <li><b>What does each zone shape need?</b> Fans read best as rings, keyboards as a true 2D grid, a single LED as the overall pulse.</li>
+          <li><b>What belongs to the music?</b> Anything step-based locks to the beat grid; decays stay short so 128 BPM doesn't blur.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Selection criteria</h3>
+        <ul>
+          <li><b>Distinct</b> from the 47 effects already in the Sequencer.</li>
+          <li><b>Readable</b> on 6 rows, 16 LEDs or 1 LED, not just on a pixel wall.</li>
+          <li><b>Bright</b> rather than dark: peripherals show dim colours badly, so most effects keep a floor.</li>
+          <li><b>Tempo-friendly</b>: steps and hits can lock to the beat grid.</li>
+          <li><b>Stateless</b>: each frame is worked out from the time alone, so scrubbing and reverse play stay exact.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Already in the Sequencer</h3>
+        <div class="chips" id="have"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sources">
+  <div class="wrap">
+    <h2>Sources</h2>
+    <ul class="src">
+      <li><a href="https://help.malighting.com/grandMA3/2.2/HTML/phaser.html">grandMA3 manual: Phasers</a> and <a href="https://help.malighting.com/grandMA3/2.2/HTML/qsg_phasers.html">phaser quick start</a> (steps, phase spread, width and transition layers)</li>
+      <li><a href="https://help.malighting.com/grandMA3/2.2/HTML/matricks_group.html">grandMA3 manual: MAtricks groups</a> and <a href="https://help.malighting.com/grandMA3/2.1/HTML/matricks_wings.html">wings</a>, <a href="https://help2.malighting.com/Page/grandMA3/matricks_block/en/1.2">blocks</a></li>
+      <li><a href="https://www.etcconnect.com/WebDocs/Controls/EosFamilyOnlineHelp/en/Content/14_Effects/01_Effects_Editor/About_the_Effects_Editor.htm">ETC Eos: Effects editor</a> and <a href="https://www.etcconnect.com/Support/Articles/Common-Effects-and-How-to-Program-Them-on-an-Eos-Family-Console.aspx">Common effects and how to program them</a> (step, absolute and relative effects, grouping, random intensity chases)</li>
+      <li><a href="https://manual.avolites.com/docs/effects/key-frame-shapes">Avolites Titan: Key frame shapes</a> and <a href="https://manual.avolites.com/docs/effects/pixel-mapper">Pixel mapper</a></li>
+      <li><a href="https://secure.chamsys.co.uk/help/documentation/magicq/fx-engine.html">ChamSys MagicQ: FX engine</a></li>
+      <li><a href="https://help.madrix.com/m5/html/madrix/hidd_effects_link.html">MADRIX: Effects</a> and <a href="https://help.madrix.com/m5/html/madrix/hidd_effects_sce_link.html">Static colour effects</a></li>
+      <li><a href="https://sources.debian.org/data/main/q/qlcplus/4.14.3-1/resources/docs/html_en_EN/rgbmatrixeditor.html">QLC+: RGB matrix editor</a></li>
+      <li><a href="https://plsn.com/?p=268746">PLSN on ballyhoos</a>, <a href="https://www.blue-room.org.uk/topic/58715-led-bar-eye-candy-programming-on-a-budget/">Blue Room: LED bar eye candy on a budget</a>, <a href="https://www.ticketfairy.com/blog/kinetic-festival-lighting-without-chaos-movement-cues-for-drops">cues for drops</a>, <a href="https://www.theatrecrafts.com/pages/?p=1048">Theatrecrafts lighting glossary</a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band"><div class="wrap">Previews are approximations drawn in the browser; the built effects will render through the Sequencer's own engine.</div></footer>
+
+<div class="picks" role="region" aria-label="Your picks">
+  <div class="wrap">
+    <div class="txt" id="picktxt">Nothing picked yet. Press <b>Pick</b> on any effect.</div>
+    <button class="btn ghost" id="clear" type="button">Clear</button>
+    <button class="btn pri" id="copy" type="button">Copy list</button>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- maths ---------- */
+const fr=x=>x-Math.floor(x), cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)), mix=(a,b,m)=>a+(b-a)*m;
+const hash=(a,b=0)=>fr(Math.sin(a*127.1+b*311.7+.123)*43758.5453);
+const sm=f=>f*f*(3-2*f);
+const n1=x=>{const i=Math.floor(x);return mix(hash(i),hash(i+1),sm(x-i))};
+const n2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),fx=sm(x-i),fy=sm(y-j);
+  const a=hash(i,j),b=hash(i+1,j),c=hash(i,j+1),d=hash(i+1,j+1);return mix(mix(a,b,fx),mix(c,d,fx),fy)};
+const rate=v=>.1*10**(v/50);                 /* slider 0..100 -> 0.1..10 per second */
+const fold=(u,k)=>{const s=u*k,g=Math.min(Math.floor(s),k-1),f=s-g;return g%2?1-f:f};
+const cdist=(a,b,ring)=>{let d=Math.abs(a-b);return ring?Math.min(d,1-d):d};
+const D=(L,ox=.5,oy=.5)=>Math.hypot((L.x-ox)*L.asp,L.y-oy)/(L.asp*.5);
+const sc=(c,v)=>[c[0]*v,c[1]*v,c[2]*v];
+
+/* ---------- palettes ---------- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+const PALS={
+  'Neon (DJMalachite)':['#2ffef8','#fe13d1','#7021f8','#4982f3'],
+  'Sunset':['#ffb000','#ff3010','#fe13d1','#ff7a00'],
+  'Ice':['#ffffff','#82a6d6','#2ffef8','#4258e5'],
+  'Rainbow':['#ff0000','#ffd000','#00ff40','#00d0ff','#3040ff','#ff00d0'],
+  'Single colour':['#fe13d1']
+};
+let pal=Object.values(PALS)[0].map(hex);
+const stop=k=>pal[((k%pal.length)+pal.length)%pal.length];
+const at=p=>{const s=fr(p)*pal.length,i=Math.floor(s),f=s-i,a=stop(i),b=stop(i+1);return [mix(a[0],b[0],f),mix(a[1],b[1],f),mix(a[2],b[2],f)]};
+const S={bpm:128};
+
+/* ---------- devices ---------- */
+const DEV=[];
+{ /* keyboard 22 x 6 */
+  const L=[];for(let r=0;r<6;r++)for(let c=0;c<22;c++)L.push({i:r*22+c,n:132,u:c/21,x:c/21,y:r/5,seg:r,segN:6,sp:c/21,asp:3.5,ring:false,
+    px:16+c*16.36,py:24+r*20,kind:'key'});
+  DEV.push(L);
+}
+{ /* three fans of 16 */
+  const L=[];for(let f=0;f<3;f++)for(let k=0;k<16;k++){const a=k/16*Math.PI*2;
+    L.push({i:f*16+k,n:48,u:k/16,x:(f+.5)/3+.133*Math.sin(a),y:.5-.4*Math.cos(a),seg:f,segN:3,sp:k/16,asp:3,ring:true,
+      px:430+f*80+30*Math.sin(a),py:84-30*Math.cos(a),kind:'dot'})}
+  DEV.push(L);
+}
+{ /* strip of 60 */
+  const L=[];for(let i=0;i<60;i++)L.push({i,n:60,u:i/59,x:i/59,y:.5,seg:Math.floor(i/15),segN:4,sp:(i%15)/14,asp:6,ring:false,
+    px:20+i*9.05,py:206,kind:'dot'});
+  DEV.push(L);
+}
+
+/* ---------- effects ---------- */
+const FX=[
+{id:'phaser',name:'Phaser',top:1,from:'grandMA3 phasers · Eos absolute effects · MAtricks',
+ stage:'One wave shape runs through every fixture, offset by a phase spread so it ripples across the rig.',
+ gear:'Sine, ramp, square or triangle waves rolling across keys and fans, split into groups, blocks or mirrored wings.',
+ params:[{k:'speed',l:'Speed',min:0,max:100,v:45},{k:'spread',l:'Phase spread',min:0,max:1080,step:15,v:360,u:'°'},
+   {k:'shape',l:'Shape',o:['Sine','Ramp','Square','Triangle'],v:0},{k:'mode',l:'Spread over',o:['Whole length','Groups of 2','Groups of 3','Wings 2 (mirror)','Wings 3','Blocks of 4'],v:3}],
+ f(L,t,P){let pos=L.u;const m=P.mode;
+   if(m==1||m==2)pos=(L.i%(m+1))/(m+1);else if(m==3)pos=fold(L.u,2);else if(m==4)pos=fold(L.u,3);else if(m==5)pos=Math.floor(L.u*L.n/4)*4/L.n;
+   const ph=fr(t*rate(P.speed)-pos*P.spread/360);
+   const v=[.5-.5*Math.cos(ph*6.283),ph,ph<.5?1:0,1-Math.abs(2*ph-1)][P.shape];
+   return sc(at(pos*.5+t*.03),.06+.94*v)}},
+
+{id:'wings',name:'Wing chase',top:1,from:'Step chases with MAtricks wings · busking pixel bars',
+ stage:'A hard-edged step chase, mirrored so it runs out from the centre or in from both ends, locked to the beat.',
+ gear:'Cells jump in time with the music; on fans each ring chases on its own, so a fan wall chases in unison.',
+ params:[{k:'steps',l:'Steps per beat',o:['1','2','4'],v:1,tempo:1},{k:'cells',l:'Cells',min:3,max:16,v:8},{k:'tail',l:'Tail',min:0,max:100,v:45},
+   {k:'dir',l:'Direction',o:['Left to right','Centre out','Ends in','Bounce'],v:1}],
+ f(L,t,P){const sps=S.bpm/60*[1,2,4][P.steps],s=Math.floor(t*sps),n=P.cells;
+   const p=P.dir==1?1-fold(L.u,2):P.dir==2?fold(L.u,2):L.u;const cell=Math.min(n-1,Math.floor(p*n));let age;
+   if(P.dir==3){const per=2*(n-1),m=s%per,head=m<n?m:per-m;age=Math.abs(head-cell)}
+   else{const head=s%n;age=((head-cell)%n+n)%n}
+   const v=age==0?1:P.tail?(P.tail/100*.85)**age:0;
+   return sc(at(Math.floor(s/n)*.25),.03+.97*v)}},
+
+{id:'shuffle',name:'Shuffle chase',top:0,from:'Eos random group · Titan pseudo-random · QLC+ random fill',
+ stage:'Every fixture flashes once per cycle in a random order, so the rig sparkles without ever repeating a pattern.',
+ gear:'Keys, fan segments or strip blocks pop once each per cycle and fade, like a crowd of camera flashes.',
+ params:[{k:'cycle',l:'Cycle length',min:5,max:80,v:20,u:'s',div:10},{k:'block',l:'LEDs per flash',min:1,max:8,v:2},{k:'decay',l:'Fade',min:2,max:60,v:15,u:'s',div:100}],
+ f(L,t,P){const T=P.cycle/10,cell=Math.floor(L.i/P.block),c=Math.floor(t/T),loc=t/T-c,h=hash(cell+.37,c),h2=hash(cell+.37,c-1);
+   const dt=loc>=h?(loc-h)*T:(loc+1-h2)*T,v=.5**(dt/(P.decay/100));
+   return sc(at(hash(cell,c+7)),.02+.98*v)}},
+
+{id:'bally',name:'Ballyhoo sweep',top:1,from:'Ballyhoo (moving heads) · searchlight sweeps',
+ stage:'Moving lights swing in wide, random arcs across the stage and audience to build excitement.',
+ gear:'Soft spotlights wander across the keyboard and around the fans, overlapping where they cross.',
+ params:[{k:'speed',l:'Speed',min:0,max:100,v:40},{k:'beams',l:'Beams',min:1,max:4,v:3},{k:'width',l:'Beam width',min:5,max:60,v:22}],
+ f(L,t,P){let r=.025,g=.01,b=.04;const w=P.width/100,sp=rate(P.speed)*.6;
+   for(let k=0;k<P.beams;k++){const bx=cl((n1(t*sp+k*17.3)-.5)*1.8+.5),by=cl((n1(t*sp+k*31.1+5)-.5)*1.8+.5);
+     const d=L.asp>5?cdist(L.u,bx,0):L.ring?cdist(L.u,bx,1):Math.hypot((L.x-bx)*L.asp,L.y-by)/L.asp*2;
+     const v=Math.exp(-((d/w)**2)),c=at(k/P.beams);r+=c[0]*v;g+=c[1]*v;b+=c[2]*v}
+   return [r,g,b]}},
+
+{id:'blinder',name:'Blinder hit',top:1,from:'Audience blinders · tungsten bumps on the drop',
+ stage:'A wall of tungsten lamps punches the audience with white light, then glows down through amber to red.',
+ gear:'A white flash on the beat that cools like a real filament, with each fixture fading at a slightly different rate.',
+ params:[{k:'every',l:'Hit every',o:['Beat','2 beats','Bar'],v:1,tempo:1},{k:'decay',l:'Glow length',min:5,max:200,v:45,u:'s',div:100},
+   {k:'pat',l:'Pattern',o:['All together','Alternate halves','Random fixtures'],v:0}],
+ f(L,t,P){const per=60/S.bpm*[1,2,4][P.every],k=Math.floor(t/per),cell=L.ring?L.seg:Math.floor(L.u*5.99);
+   const act=j=>P.pat==0||(P.pat==1?(L.u<.5?0:1)==(((j%2)+2)%2):hash(cell,j)<.45);
+   let age=99;for(let j=k;j>k-8;j--)if(act(j)){age=t-j*per;break}
+   const v=.5**(age/(P.decay/100*(.9+.2*hash(cell,3))));
+   return [v**.8,(v**.8)*(.3+.7*v**.6),(v**.8)*(.04+.96*v**1.6)]}},
+
+{id:'build',name:'Build and drop',top:1,from:'EDM risers · strobe build into blackout and hit',
+ stage:'The build speeds up a strobe and fills the rig, cuts to black for the drop, then everything hits at once.',
+ gear:'A strobe that accelerates while light spreads out from the centre, a breath of black, then a full flash that fades.',
+ params:[{k:'len',l:'Build length',min:2,max:16,v:6,u:'s'},{k:'hit',l:'Hit fade',min:2,max:30,v:9,u:'s',div:10}],
+ f(L,t,P){const B=P.len,tot=B+.5+3,tt=t%tot,d=Math.min(1,D(L));
+   if(tt<B){const p=tt/B,ph=B*(2*p+6*p**3);const on=fr(ph)<.35&&d<=p*1.05+.05;return sc(at(0),on?.25+.75*p:.03*p)}
+   if(tt<B+.5)return [0,0,0];
+   const v=.5**((tt-B-.5)/(P.hit/10)),c=at(.5);return [mix(c[0],1,v)*v,mix(c[1],1,v)*v,mix(c[2],1,v)*v]}},
+
+{id:'lightning',name:'Lightning',top:0,from:'Theatre lightning cues · storm strobes',
+ stage:'Irregular bursts of two or three blue-white flashes, each strike brightest where it lands.',
+ gear:'Strikes at random times and places; the dark between them stays a faint storm blue so the device never dies.',
+ params:[{k:'rate',l:'Strikes per minute',min:5,max:90,v:30},{k:'spread',l:'Strike width',min:10,max:100,v:35}],
+ f(L,t,P){const sl=.2,s=Math.floor(t/sl),prob=P.rate/60*sl;let v=0,cx=.5;
+   for(let j=s;j>s-6;j--){if(hash(j,1)>=prob)continue;const ts=j*sl+hash(j,2)*.1,nf=1+Math.floor(hash(j,3)*3);
+     for(let q=0;q<nf;q++){const a=t-(ts+q*(.06+.08*hash(j,q+4)));if(a>=0)v+=Math.exp(-a/.07)*(1-.25*q)}
+     cx=hash(j,5);break}
+   const w=P.spread/100,sp=.2+.8*Math.exp(-((((L.ring?L.seg/2:L.u)-cx)/w)**2));v=Math.min(1,v)*sp;
+   const c=at(.6);return [.02+v*mix(.8,c[0],.2),.03+v*mix(.88,c[1],.2),.08+v*mix(1,c[2],.2)]}},
+
+{id:'tube',name:'Tube strike',top:0,from:'Fluorescent tube practicals · cold starts',
+ stage:'Fluorescent tubes flicker, ping and catch one after another before settling to a steady glow.',
+ gear:'Each fan, strip section or keyboard row is a tube: ends glow, it stutters, then it locks on.',
+ params:[{k:'cycle',l:'Cycle length',min:4,max:20,v:8,u:'s'},{k:'flick',l:'Stutter',min:3,max:25,v:12,u:'s',div:10}],
+ f(L,t,P){const Pc=P.cycle,cyc=Math.floor(t/Pc),loc=t%Pc-hash(L.seg,cyc)*1.2,fl=P.flick/10,c=at(L.seg/L.segN*.5);
+   const tint=k=>sc([mix(.85,c[0],.3),mix(.95,c[1],.3),mix(1,c[2],.3)],k);
+   if(loc<0||loc>Pc-1.8)return [0,0,0];
+   if(loc<fl){const sl=Math.floor(loc/.05),on=hash(L.seg*13+sl,cyc)<.2+.6*(loc/fl);
+     const end=(L.sp<.12||L.sp>.88)&&!L.ring?.15:0;return on?tint(.9):[end+.02,end*.4+.01,.02]}
+   return tint(.96+.04*Math.sin(t*40+L.seg))}},
+
+{id:'gobo',name:'Gobo break-up',top:0,from:'Rotating gobos · break-up textures in haze',
+ stage:'A rotating break-up gobo throws a moving, leafy texture across the stage floor.',
+ gear:'A slowly turning patchwork of light and shadow across the keys and around the fans.',
+ params:[{k:'speed',l:'Rotation',min:0,max:100,v:30},{k:'scale',l:'Texture size',min:2,max:10,v:5}],
+ f(L,t,P){const a=t*rate(P.speed)*.5,X=(L.x-.5)*L.asp,Y=L.y-.5,xr=X*Math.cos(a)-Y*Math.sin(a),yr=X*Math.sin(a)+Y*Math.cos(a);
+   const n=n2(xr*P.scale+10,yr*P.scale+10),v=cl((n-.42)/.2);return sc(at(n2(xr*1.2,yr*1.2)+t*.05),.04+.96*sm(v))}},
+
+{id:'fan',name:'Fan rays',top:0,from:'Beam fans (moving heads in haze) · ACL fans',
+ stage:'A row of narrow beams opens out like a hand of cards, then closes, in time with the music.',
+ gear:'Beams fan out from below the keyboard and strip; on fans the rays spin round each ring.',
+ params:[{k:'rays',l:'Rays',min:2,max:8,v:5},{k:'speed',l:'Speed',min:0,max:100,v:40}],
+ f(L,t,P){const n=P.rays,sp=rate(P.speed);let best=0,bk=0;
+   if(L.ring){for(let k=0;k<n;k++){const v=Math.exp(-((cdist(L.u,fr(k/n+t*sp*.25),1)/.05)**2));if(v>best){best=v;bk=k}}}
+   else{const ang=Math.atan2((L.x-.5)*L.asp,(L.asp>5?1:1.5)-L.y),open=1.2*(.5+.5*Math.sin(t*sp*6.283*.5));
+     for(let k=0;k<n;k++){const base=(n==1?0:k/(n-1)-.5)*open*2,v=Math.exp(-(((ang-base)/.09)**2));if(v>best){best=v;bk=k}}}
+   return sc(at(bk/n),.03+.97*best)}},
+
+{id:'heart',name:'Heartbeat',top:0,from:'Intensity bumps · "lub-dub" pulse cues',
+ stage:'A double thump of light, strong then softer, that spreads out from centre stage.',
+ gear:'A deep double pulse that ripples out from the middle of the keyboard and strip; the single LED beats too.',
+ params:[{k:'bpm',l:'Heart rate',min:40,max:160,v:72,u:' BPM'},{k:'spread',l:'Spread delay',min:0,max:60,v:20,u:'s',div:100}],
+ f(L,t,P){const per=60/P.bpm,loc=((t-D(L)*P.spread/100)%per+per)%per;
+   const g=a=>a<0?0:Math.exp(-a/.12)*(1-Math.exp(-a/.015));const e=cl((g(loc)+.65*g(loc-.24))*1.3);
+   return sc(at(.15),.06+.94*e)}},
+
+{id:'burst',name:'Centre burst',top:0,from:'Pixel-mapper ripples · MADRIX radial waves',
+ stage:'Rings of light burst out from a point on the pixel wall, one per hit.',
+ gear:'Rings expand across the keyboard; strips flash outwards from the middle and fans light outer to inner.',
+ params:[{k:'speed',l:'Bursts',min:0,max:100,v:40},{k:'width',l:'Ring width',min:5,max:50,v:18},{k:'origin',l:'From',o:['Centre','Random point'],v:0}],
+ f(L,t,P){const rr=rate(P.speed)*.6,k=Math.floor(t*rr),age=fr(t*rr),ox=P.origin?hash(k,1):.5,oy=P.origin?hash(k,2):.5;
+   const d=D(L,ox,oy),r=age*1.4,v=Math.exp(-(((d-r)/(P.width/100))**2))*(1-age)**.5;return sc(at(hash(k,3)),.03+.97*v)}},
+
+{id:'bump',name:'Colour bump',top:0,from:'Colour chases with fade · Eos step effects',
+ stage:'The whole rig snaps or crossfades through a colour list on the beat, sometimes split odd/even or by side.',
+ gear:'Clean colour changes in time with the music, with a crossfade control from hard cut to smooth.',
+ params:[{k:'beats',l:'Change every',o:['½ beat','Beat','2 beats','Bar'],v:1,tempo:1},{k:'fade',l:'Crossfade',min:0,max:100,v:25,u:'%'},
+   {k:'grp',l:'Split',o:['All the same','Odd / even','Left / right','Cascade from centre'],v:3}],
+ f(L,t,P){const bps=[.5,1,2,4][P.beats],g=P.grp==1?L.i%2:P.grp==2?(L.u<.5?0:1):P.grp==3?(1-fold(L.u,2))*.75:0;
+   const s=t*S.bpm/60/bps+(P.grp==3?-g:0),idx=Math.floor(s)+(P.grp==1||P.grp==2?g:0),f=fr(s),w=P.fade/100;
+   const m=w<=0?0:sm(cl((f-(1-w))/w)),a=stop(idx),b=stop(idx+1);return [mix(a[0],b[0],m),mix(a[1],b[1],m),mix(a[2],b[2],m)]}}
+];
+const HAVE='Alternating,Balls,Bars,Border,Butterfly,Candle,Chase,Circles,Colour wash,Countdown,Curtain,Dissolve,Fire,Fireworks,Garlands,Glediator,Launcher,Life,Lip sync,Liquid,Meteors,Morph,Pattern,Picture,Pin wheel,Plasma,Set level,Pulse,Shapes,Shockwave,Snow storm,Snowflakes,Spin,Spiral,Spirograph,State,Strobe,Text,Tree,Twinkle,VU meter,Vertical meter,Video,Wave,Waveform,Whirlpool,Wipe'.split(',');
+
+/* ---------- drawing ---------- */
+const BASE=[.13,.04,.2];
+function paint(cv,fx,P,t){
+  const ctx=cv.getContext('2d'),W=cv.clientWidth||640,H=W*250/640,dpr=Math.min(2,window.devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  const k=cv.width/640;ctx.setTransform(k,0,0,k,0,0);
+  ctx.globalCompositeOperation='source-over';ctx.fillStyle='#0b001e';ctx.fillRect(0,0,640,250);
+  const rgb=c=>`rgb(${Math.round(cl(c[0])*255)},${Math.round(cl(c[1])*255)},${Math.round(cl(c[2])*255)})`;
+  let avg=[0,0,0];
+  DEV.forEach((L,di)=>{for(const p of L){let c=fx.f(p,t,P);
+      if(di==2){avg[0]+=c[0]/60;avg[1]+=c[1]/60;avg[2]+=c[2]/60}
+      const base=[Math.max(c[0],BASE[0]),Math.max(c[1],BASE[1]),Math.max(c[2],BASE[2])];
+      ctx.fillStyle=rgb(base);
+      if(p.kind=='key'){ctx.fillRect(p.px,p.py,13.4,16)}else{ctx.beginPath();ctx.arc(p.px,p.py,4,0,6.283);ctx.fill()}
+      p.c=c}});
+  /* glow pass */
+  ctx.globalCompositeOperation='lighter';
+  DEV.forEach(L=>{for(const p of L){const c=p.c,m=Math.max(c[0],c[1],c[2]);if(m<.15)continue;
+    ctx.fillStyle=`rgba(${Math.round(cl(c[0])*255)},${Math.round(cl(c[1])*255)},${Math.round(cl(c[2])*255)},.22)`;
+    ctx.beginPath();ctx.arc(p.kind=='key'?p.px+6.7:p.px,p.kind=='key'?p.py+8:p.py,p.kind=='key'?12:9,0,6.283);ctx.fill()}});
+  ctx.globalCompositeOperation='source-over';
+  /* single LED: a mouse with a logo LED showing the strip average */
+  ctx.fillStyle='#1d0a3a';ctx.beginPath();ctx.ellipse(606,206,22,32,0,0,6.283);ctx.fill();
+  ctx.fillStyle=rgb([Math.max(avg[0],BASE[0]),Math.max(avg[1],BASE[1]),Math.max(avg[2],BASE[2])]);
+  ctx.beginPath();ctx.arc(606,218,8,0,6.283);ctx.fill();
+  ctx.globalCompositeOperation='lighter';ctx.fillStyle=`rgba(${Math.round(cl(avg[0])*255)},${Math.round(cl(avg[1])*255)},${Math.round(cl(avg[2])*255)},.3)`;
+  ctx.beginPath();ctx.arc(606,218,16,0,6.283);ctx.fill();ctx.globalCompositeOperation='source-over';
+  ctx.fillStyle='#a68fd6';ctx.font='600 13px Saira, sans-serif';
+  ctx.fillText('Keyboard',16,16);ctx.fillText('Fans',400,40);ctx.fillText('Strip',16,232);ctx.fillText('Single LED',570,160);
+}
+
+/* ---------- cards ---------- */
+let picks=[];try{picks=JSON.parse(localStorage.getItem('stagefx-picks')||'[]')}catch(e){picks=[]}
+const savePicks=()=>{try{localStorage.setItem('stagefx-picks',JSON.stringify(picks))}catch(e){}};
+const grid=document.getElementById('grid');
+const fmt=(p,v)=>p.o?p.o[v]:(p.div?(v/p.div).toFixed(p.div>=100?2:1):v)+(p.u||'');
+grid.innerHTML=FX.map(fx=>`<article class="card" id="fx-${fx.id}" data-id="${fx.id}">
+  <div><h3>${fx.name}</h3></div>
+  <div class="from">${fx.from}</div>
+  <canvas width="640" height="250" aria-label="${fx.name} preview on keyboard, fans, strip and single LED"></canvas>
+  <dl><dt>On stage</dt><dd>${fx.stage}</dd><dt>On your gear</dt><dd>${fx.gear}</dd></dl>
+  <div class="params">${fx.params.map(p=>`<label for="${fx.id}-${p.k}"><span>${p.l}${p.tempo?' (tempo)':''} <b id="${fx.id}-${p.k}-v">${fmt(p,p.v)}</b></span>
+    ${p.o?`<select id="${fx.id}-${p.k}">${p.o.map((o,i)=>`<option value="${i}"${i==p.v?' selected':''}>${o}</option>`).join('')}</select>`
+        :`<input type="range" id="${fx.id}-${p.k}" min="${p.min}" max="${p.max}" step="${p.step||1}" value="${p.v}">`}</label>`).join('')}</div>
+  <div class="foot">${fx.top?'<span class="tag top">Top pick</span>':'<span></span>'}<button class="btn sec pick" type="button" aria-pressed="false">Pick</button></div>
+</article>`).join('');
+
+const cards=FX.map(fx=>{const el=document.getElementById('fx-'+fx.id),P={};
+  fx.params.forEach(p=>{P[p.k]=+p.v;const inp=document.getElementById(`${fx.id}-${p.k}`),out=document.getElementById(`${fx.id}-${p.k}-v`);
+    inp.addEventListener('input',()=>{P[p.k]=+inp.value;out.textContent=fmt(p,+inp.value);if(paused)draw()})});
+  const btn=el.querySelector('.pick');
+  btn.addEventListener('click',()=>{const i=picks.indexOf(fx.id);if(i<0)picks.push(fx.id);else picks.splice(i,1);savePicks();syncPicks()});
+  return {fx,el,P,cv:el.querySelector('canvas'),btn,vis:false}});
+
+const picktxt=document.getElementById('picktxt');
+function syncPicks(){cards.forEach(c=>{const on=picks.includes(c.fx.id);c.el.classList.toggle('picked',on);c.btn.classList.toggle('on',on);
+    c.btn.setAttribute('aria-pressed',on);c.btn.textContent=on?'Picked':'Pick'});
+  const names=picks.map(id=>FX.find(f=>f.id==id)).filter(Boolean).map(f=>f.name);
+  if(!names.length)picktxt.innerHTML='Nothing picked yet. Press <b>Pick</b> on any effect.';
+  else{picktxt.textContent='';const b=document.createElement('b');b.textContent=names.length+' picked: ';picktxt.append(b,names.join(', '))}}
+syncPicks();
+document.getElementById('clear').addEventListener('click',()=>{picks=[];savePicks();syncPicks()});
+document.getElementById('copy').addEventListener('click',async e=>{
+  const names=picks.map(id=>FX.find(f=>f.id==id)).filter(Boolean).map(f=>{const c=cards.find(x=>x.fx.id==f.id);
+    return f.name+' ('+f.params.map(p=>p.l+': '+fmt(p,c.P[p.k])).join(', ')+')'});
+  const txt=names.length?'Please build these stage effects:\n- '+names.join('\n- '):'';
+  if(!txt)return;try{await navigator.clipboard.writeText(txt);e.target.textContent='Copied'}catch(err){e.target.textContent='Copy failed'}
+  setTimeout(()=>e.target.textContent='Copy list',1600)});
+
+document.getElementById('have').innerHTML=HAVE.map(h=>`<span>${h}</span>`).join('');
+
+/* ---------- global controls ---------- */
+const palSel=document.getElementById('pal');palSel.innerHTML=Object.keys(PALS).map(n=>`<option>${n}</option>`).join('');
+palSel.addEventListener('change',()=>{pal=PALS[palSel.value].map(hex);if(paused)draw()});
+const bpm=document.getElementById('bpm'),bpmv=document.getElementById('bpmv');
+bpm.addEventListener('input',()=>{S.bpm=+bpm.value;bpmv.textContent=bpm.value+' BPM'});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused=reduce,t0=performance.now(),tp=0,last=0;
+const playBtn=document.getElementById('play');
+const setPlay=()=>playBtn.textContent=paused?'Play':'Pause';setPlay();
+playBtn.addEventListener('click',()=>{paused=!paused;if(!paused)t0=performance.now()-tp*1000;setPlay();if(!paused)requestAnimationFrame(loop)});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{const c=cards.find(x=>x.el==e.target)||(e.target.id=='hero'?heroCard:null);if(c)c.vis=e.isIntersecting}),{rootMargin:'100px'});
+cards.forEach(c=>io.observe(c.el));
+const heroCard={fx:FX[0],P:{speed:45,spread:360,shape:0,mode:3},cv:document.getElementById('hero'),vis:true};io.observe(heroCard.cv);
+
+/* lasers in the hero */
+const las=document.getElementById('lasers'),lc=['#7021f8','#fe13d1','#4982f3','#2ffef8'];
+las.innerHTML=[...Array(10)].map((_,i)=>{const top=i<5,len=120+hash(i,4)*240;
+  return `<i style="left:${top?-4+i*6:62+(i-5)*7}%;top:${top?8+i*9:62+(i-5)*8}%;width:${len}px;background:${lc[i%4]};box-shadow:0 0 8px ${lc[i%4]}"></i>`}).join('');
+
+function draw(){[heroCard,...cards].forEach(c=>{if(c.vis)paint(c.cv,c.fx,c.P,tp)})}
+function loop(now){if(paused)return;if(now-last>=30){last=now;tp=(now-t0)/1000;draw()}requestAnimationFrame(loop)}
+const ro=new ResizeObserver(()=>{if(paused)draw()});ro.observe(document.body);
+tp=1.3;draw();if(!paused)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

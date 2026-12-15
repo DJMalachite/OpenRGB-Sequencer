@@ -1,0 +1,11 @@
+{
+    "Id" : "org.openrgb.openrgbsequencerplugin",
+    "Name" : "OpenRGB Sequencer Plugin",
+    "VendorId" : "local",
+    "Version" : "1.0",
+    "VersionStr" : "1.0",
+    "Url" : "https://github.com/DJMalachite/OpenRGB-Sequencer",
+    "Commit" : "local",
+    "Description" : "Vixen 3 style timeline light sequencer",
+    "OpenRGBPluginAPIVersion" : 5
+}
